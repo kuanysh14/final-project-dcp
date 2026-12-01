@@ -1,0 +1,6 @@
+{
+  "name": "YC AI Startups Pipeline (Airflow + Selenium)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y chromium chromium-driver && pip install -r requirements-airflow.txt",
+  "forwardPorts": [8080]
+}

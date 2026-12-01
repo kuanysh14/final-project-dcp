@@ -1,0 +1,14 @@
+services:
+  airflow:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__EXECUTOR: "SequentialExecutor"
+      PYTHONPATH: "/opt/project"
+    volumes:
+      - ./airflow_dag.py:/opt/airflow/dags/airflow_dag.py
+      - ./src:/opt/project/src
+      - ./data:/opt/project/data
+    command: standalone
